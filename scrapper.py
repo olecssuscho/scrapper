@@ -9,3 +9,4 @@ cookies = {"Cookie":"GeoIP=UA:53:Hlobyne:49.39:33.26:v4; WMF-Uniq=1_RP-gZ3S0sBhX
 print(f"Response headers: {resp.headers}")
 print(f"Status code: {resp.status_code}")
 print(f"Text: {resp.text}")
+print(f"Json: {resp.json}")
