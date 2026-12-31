@@ -2,7 +2,7 @@ from requests import request
 from bs4 import BeautifulSoup
 from pydantic import HttpUrl
 
-def find_in_all_page_title_price(url:HttpUrl) -> dict:
+def find_in_all_page_title_price(url:str) -> dict:
     names = []
     prices = []
     headers = []
@@ -25,7 +25,3 @@ def find_in_all_page_title_price(url:HttpUrl) -> dict:
 
     name_prices = zip(names,prices)
     return dict(name_prices)
-
-#print(find_in_all_page_title_price("https://books.toscrape.com/catalogue/page-1.html"))
-
-
