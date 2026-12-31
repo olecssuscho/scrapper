@@ -1,18 +1,28 @@
 from requests import request
 from bs4 import BeautifulSoup
-from config import settings
 
-resp = request(url="https://uk.wikipedia.org/wiki/Fedora",method="POST",
-headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"},
-cookies = settings.cookies)
+resp = request(method="get",url="https://books.toscrape.com/catalogue/page-1.html")
 
-print(f"Response headers: {resp.headers}")
-print(f"Status code: {resp.status_code}")
-print(f"Json: {resp.json}")
+all_page = BeautifulSoup(resp.text,"html.parser")
 
-bf = BeautifulSoup(markup=resp.text,features="html.parser")
+name_prices = {}
+names = []
+prices = []
+headers = []
+
+for i in all_page.find_all('h3'):
+    headers.append(i)
+
+# it's for parsing returned elemets from original page
+headers_page = BeautifulSoup(str(headers),'html.parser')
+
+for i in headers_page.find_all("a"):
+    names.append(i.get("title"))
 
 
-for i in bf.find_all("span",class_ = "mw-page-title-main"):
-    print(i.text)
+for i in all_page.find_all('p',class_ = "price_color"):
+    prices.append(i.text)
 
+name_prices = zip(names,prices)
+for i in name_prices:
+   print(i)
