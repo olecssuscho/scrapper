@@ -1,20 +1,15 @@
 from pydantic import BaseModel, Field, HttpUrl, field_validator
 
-ALOWED_HOST = ["books.toscrape.com"]
-
-MAX_LEN = 2048
-
+ALLOWED_HOST = ["books.toscrape.com"]
 
 class UrlsSCHEMAS(BaseModel):
     model_config = {"extra": "forbid"}
 
-    url: HttpUrl = Field(examples="http://test.com")
+    url: HttpUrl = Field(examples=["http://test.com"])
 
     @field_validator("url")
     @classmethod
-    def validate_url(cls, v: HttpUrl) -> str:
-        if len(v) > MAX_LEN:
-            raise ValueError("Password must be least than 2048 characters")
-        if v.host not in ALOWED_HOST:
-            raise ValueError("Password must start either http or https")
+    def validate_url(cls, v: HttpUrl) -> HttpUrl:
+        if v.host not in ALLOWED_HOST:
+            raise ValueError("Url must be one of allowed")
         return v
