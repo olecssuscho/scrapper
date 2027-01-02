@@ -1,13 +1,12 @@
 from requests import request
 from bs4 import BeautifulSoup
-from pydantic import HttpUrl
 
 def find_in_all_page_title_price(url:str) -> dict:
     names = []
     prices = []
     headers = []
     
-    req = request(method="get", url=url)
+    req = request(method="get", url=url, timeout=10)
     
     all_page = BeautifulSoup(markup=req.text,features="html.parser")
     for i in all_page.find_all('h3'):
