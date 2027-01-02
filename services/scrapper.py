@@ -25,4 +25,7 @@ def find_in_all_page_title_price(url: str) -> dict:
         prices.append(i.text)
 
     name_prices = zip(names, prices)
-    return dict(name_prices)
+    result = []
+    for name, price in name_prices:
+        result.append({"name":name,"price":price})
+    return result
