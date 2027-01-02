@@ -31,8 +31,8 @@ async function getData(url) {
 
 
 async function showItems(items) {
-    for (i of Object.entries(items)) {
-        text = `${i[0]} , ${i[1]}\n`
+    for (const i of items) { // rechanged respose shema allowed me to go throught items and access them like atributes or [""]
+        text = `${i["name"]} , ${i.price}\n`
         document.getElementById("output-box").textContent += text;
     }
 }
